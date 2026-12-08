@@ -225,15 +225,18 @@ h3 {
   --news-pad: 0.5rem;
   --news-gap: 0.2rem;
   box-sizing: border-box;
-  max-height: calc(5 * var(--leading-body) * 1rem + 4 * var(--news-gap) + 2 * var(--news-pad));
   margin: 0 calc(-1 * var(--news-pad));
   padding: var(--news-pad) var(--news-pad) var(--news-pad) calc(var(--news-pad) + 1.25rem);
+  border-radius: 6px;
+  background: var(--panel);
+}
+// Only scroll when there are more than five items (class set in about.md).
+.news-list--scroll {
+  max-height: calc(5 * var(--leading-body) * 1rem + 4 * var(--news-gap) + 2 * var(--news-pad));
   overflow-y: auto;
   overscroll-behavior: contain;
   scrollbar-width: thin;
   scrollbar-color: var(--muted) transparent;
-  border-radius: 6px;
-  background: var(--panel);
 }
 .news-list li {
   margin-bottom: var(--news-gap);
@@ -412,6 +415,9 @@ h3 {
 }
 
 @media (max-width: 640px) {
+  .news-list--scroll {
+    max-height: 22rem;
+  }
   .container {
     width: calc(100% - 2.5rem);
   }

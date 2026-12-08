@@ -31,7 +31,7 @@ redirect_from:
 
 <section id="news" class="content-section" aria-labelledby="news-title">
   <h2 id="news-title">News</h2>
-  <ul class="detail-list news-list" {% if site.data.news.size > 5 %}tabindex="0" aria-label="News, scrollable"{% endif %}>
+  <ul class="detail-list news-list{% if site.data.news.size > 5 %} news-list--scroll" tabindex="0" aria-label="News, scrollable{% endif %}">
     {% for item in site.data.news %}
     <li>
       {{ item.content_html }}
