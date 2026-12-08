@@ -31,7 +31,7 @@ server after editing `_config.yml`. Google Analytics runs only in production.
 | Chinese font fallback | `_sass/_fonts.scss` |
 | Shared inline SVG symbols | `_includes/icons/sprite.svg` |
 
-`assets/css/home.scss` imports the two stylesheet partials. Change the variables
+`_includes/styles.scss` imports the two stylesheet partials and is inlined into `<head>`. Change the variables
 at the top of `_home.scss` for shared colors, typography and spacing:
 
 - Body text: 16px with `--leading-body: 1.55`.

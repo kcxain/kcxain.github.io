@@ -39,3 +39,28 @@
 {% if site.baidu_site_verification %}
   <meta name="baidu-site-verification" content="{{ site.baidu_site_verification }}" />
 {% endif %}
+
+{% assign same_as = "" | split: "" %}
+{% if site.author.googlescholar %}{% assign same_as = same_as | push: site.author.googlescholar %}{% endif %}
+{% if site.author.orcid %}{% capture orcid_url %}https://orcid.org/{{ site.author.orcid }}{% endcapture %}{% assign same_as = same_as | push: orcid_url %}{% endif %}
+{% if site.author.github %}{% capture gh %}https://github.com/{{ site.author.github }}{% endcapture %}{% assign same_as = same_as | push: gh %}{% endif %}
+{% if site.author.zhihu %}{% capture zh %}https://www.zhihu.com/people/{{ site.author.zhihu }}{% endcapture %}{% assign same_as = same_as | push: zh %}{% endif %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": {{ site.url | append: "/#person" | jsonify }},
+  "name": {{ site.author.name_en | jsonify }},
+  "alternateName": {{ site.author.name_zh | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "image": {{ site.author.avatar | absolute_url | jsonify }},
+  "email": {{ "mailto:" | append: site.author.email | jsonify }},
+  "jobTitle": "PhD Candidate",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Institute of Computing Technology, Chinese Academy of Sciences"
+  },
+  "knowsAbout": ["AI4Chip", "AI4Sys", "Reinforcement Learning", "Self-Evolving Agents"],
+  "sameAs": {{ same_as | jsonify }}
+}
+</script>

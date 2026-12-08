@@ -10,6 +10,7 @@
       {{ content }}
     </main>
     <footer class="container site-footer">
+      <span class="last-updated">Last updated: {{ site.time | date: "%Y.%m" }}</span>
       <a href="#about">Back to top ↑</a>
     </footer>
     {% include analytics.html %}

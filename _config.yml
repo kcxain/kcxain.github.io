@@ -17,6 +17,7 @@ author:
   email: "kcxain@gmail.com"
   zhihu: "deconx"
   github: "kcxain"
+  # orcid: "0000-0000-0000-0000"  # uncomment with your ORCID iD to add it to JSON-LD sameAs
 
 include:
   - _pages

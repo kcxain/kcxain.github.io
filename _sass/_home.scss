@@ -4,6 +4,7 @@
   font-family: "Palatino Linotype", "Book Antiqua", Palatino, "Home CJK Serif", Georgia, serif;
   font-size: 16px;
   text-rendering: optimizeLegibility;
+  font-variant-numeric: lining-nums;
   --text: #292823;
   --background: #fff;
   --venue: #28766d;
@@ -32,6 +33,12 @@ body {
 }
 h1, h2, h3, p, ul {
   margin: 0;
+}
+h1, h2, h3 {
+  text-wrap: balance;
+}
+p, li {
+  text-wrap: pretty;
 }
 a {
   color: var(--link);
@@ -335,8 +342,15 @@ h3 {
   width: 104px;
 }
 .site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
   padding: 1rem 0 2rem;
   font-size: var(--size-detail);
+}
+.site-footer .last-updated {
+  color: var(--muted);
 }
 .conference-map {
   display: block;

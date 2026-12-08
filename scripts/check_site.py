@@ -48,7 +48,7 @@ class Page(HTMLParser):
 
 def check(destination):
     html = (destination / "index.html").read_text()
-    css = (destination / "assets/css/home.css").read_text()
+    css = "".join(re.findall(r"<style>(.*?)</style>", html, re.S))
     page = Page()
     page.feed(html)
     publications = json.loads((ROOT / "_data/publications.json").read_text())
@@ -56,7 +56,9 @@ def check(destination):
     assert page.headings == 1, "Expected one main heading"
     assert len(page.ids) == len(set(page.ids)), "Duplicate IDs"
     assert set(page.references) <= set(page.ids), "Broken icon or accessible-description reference"
-    assert page.stylesheets == 1, "Expected a single stylesheet"
+    assert page.stylesheets == 0 and html.count("<style>") == 1, "Expected a single inline stylesheet"
+    ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html, re.S).group(1))
+    assert ld["@type"] == "Person" and ld["sameAs"], "Missing Person JSON-LD"
     name_font = "/assets/fonts/noto-serif-sc/name-700.woff2"
     assert f'rel="preload" href="{name_font}" as="font" type="font/woff2" crossorigin' in html, "Missing name font preload"
     assert (destination / name_font.lstrip('/')).stat().st_size < 3000, "Name font subset exceeds 3 KB"
@@ -102,7 +104,7 @@ def check(destination):
         assert conference["source_url"] in page.links, "Missing conference link"
         assert conference["name"] in html, "Missing conference name"
     assert "{%" not in html and "{{" not in html, "Unrendered Liquid"
-    for obsolete in ("assets/js", "assets/maps", "assets/css/main.css", "CLAUDE.md", "scripts", "_image_sources", "_font_sources", "_map_sources"):
+    for obsolete in ("assets/js", "assets/maps", "assets/css", "CLAUDE.md", "scripts", "_image_sources", "_font_sources", "_map_sources"):
         assert not (destination / obsolete).exists(), f"Obsolete/private build asset: {obsolete}"
     assert "--background:var(--background)" not in css, "Circular color token"
     assert ".publication-meta{display:flex;flex-wrap:wrap" in css, "Publication metadata must wrap"
@@ -116,7 +118,7 @@ def check(destination):
         "map": (destination / "images/conferences.svg").stat().st_size,
         "site": sum(p.stat().st_size for p in destination.rglob("*") if p.is_file()),
     }
-    for key, limit in {"html": 32000, "css": 8000, "logos": 45000, "fonts": 40000, "map": 90000, "site": 450000}.items():
+    for key, limit in {"html": 42000, "css": 8000, "logos": 45000, "fonts": 40000, "map": 90000, "site": 450000}.items():
         assert sizes[key] <= limit, f"{key} exceeds {limit:,} byte budget: {sizes[key]:,}"
     print(f"Passed: {page.articles} publications, {page.tooltips} tooltips, all links/icons/assets, responsive CSS and resource budgets.")
     print(json.dumps(sizes, indent=2))
