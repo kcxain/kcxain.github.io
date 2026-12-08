@@ -45,6 +45,7 @@ def generate():
     world = json.loads((ROOT / '_map_sources/world.json').read_text())
     conferences = json.loads((ROOT / '_data/conferences.json').read_text())
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 441" width="900" height="441" role="img" aria-labelledby="title desc">',
+             '<style>@media(prefers-color-scheme:dark){g[fill]{fill:#2b3330;stroke:#121212}circle{fill:#5bb5aa;stroke:#121212}text{fill:#cfcdc5;stroke:#121212}}</style>',
              '<title id="title">Conferences attended</title>',
              '<desc id="desc">Conference locations: ' + escape(', '.join(dict.fromkeys(c['city'] for c in conferences))) + '.</desc>',
              '<g fill="#e4e9e7" stroke="#fff" stroke-width="0.65" stroke-linejoin="round">']

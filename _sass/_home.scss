@@ -22,6 +22,36 @@
   --accent: #a84736;
   --muted: #706c63;
   --name-gradient: linear-gradient(110deg, #326c9c 0%, #6264a0 35%, #965c85 68%, #ae6658 100%);
+  --border: #e6e6e6;
+  --panel: #f7f6f2;
+  --icon-github: #181717;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #dcdad3;
+    --background: #121212;
+    --venue: #5bb5aa;
+    --strong: #fff;
+    --secondary: #b9b6ae;
+    --link: #8ab8d9;
+    --accent: #e58a77;
+    --muted: #918d84;
+    --name-gradient: linear-gradient(110deg, #7fb2e0 0%, #9d9be0 35%, #d296b8 68%, #eba08b 100%);
+    --border: #333;
+    --panel: #1b1b1a;
+    --icon-github: #e6e6e6;
+  }
+  .portrait {
+    filter: brightness(0.9);
+  }
+  .institution-logo {
+    filter: invert(1) hue-rotate(180deg) brightness(1.1);
+  }
+  .venue-tooltip {
+    box-shadow: 0 2px 8px #0000008c;
+  }
 }
 
 * {
@@ -189,6 +219,28 @@ h3 {
 .detail-list li::marker {
   color: var(--muted);
 }
+.news-list {
+  // Five single-line rows fit; more scroll. The negative side margin lets the
+  // background bleed out so bullets and text stay aligned with other lists.
+  --news-pad: 0.5rem;
+  --news-gap: 0.2rem;
+  box-sizing: border-box;
+  max-height: calc(5 * var(--leading-body) * 1rem + 4 * var(--news-gap) + 2 * var(--news-pad));
+  margin: 0 calc(-1 * var(--news-pad));
+  padding: var(--news-pad) var(--news-pad) var(--news-pad) calc(var(--news-pad) + 1.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--muted) transparent;
+  border-radius: 6px;
+  background: var(--panel);
+}
+.news-list li {
+  margin-bottom: var(--news-gap);
+}
+.news-list li:last-child {
+  margin-bottom: 0;
+}
 .date {
   color: var(--secondary);
   font-variant-numeric: tabular-nums;
@@ -251,7 +303,7 @@ h3 {
   width: max-content;
   max-width: min(24rem, calc(100vw - 3rem));
   padding: 0.5rem 0.7rem;
-  border: 1px solid #e6e6e6;
+  border: 1px solid var(--border);
   border-radius: 4px;
   background: var(--background);
   color: var(--text);
@@ -289,7 +341,7 @@ h3 {
   color: #4285f4;
 }
 .site-icon--github {
-  color: #181717;
+  color: var(--icon-github);
 }
 .site-icon--zhihu-square {
   color: #0084ff;

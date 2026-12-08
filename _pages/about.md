@@ -31,7 +31,7 @@ redirect_from:
 
 <section id="news" class="content-section" aria-labelledby="news-title">
   <h2 id="news-title">News</h2>
-  <ul class="detail-list">
+  <ul class="detail-list news-list" {% if site.data.news.size > 5 %}tabindex="0" aria-label="News, scrollable"{% endif %}>
     {% for item in site.data.news %}
     <li>
       {{ item.content_html }}
@@ -91,7 +91,7 @@ redirect_from:
 
 <section class="content-section" aria-labelledby="services-title">
   <h2 id="services-title">Services</h2>
-  <ul class="detail-list">
-    <li>Reviewer: EMNLP 2023, NeurIPS 2026, AAAI 2027, ICLR 2027</li>
+  <ul class="dated-list">
+    <li><span class="date">Reviewer</span><div>EMNLP 2023, NeurIPS 2026, AAAI 2027, ICLR 2027</div></li>
   </ul>
 </section>

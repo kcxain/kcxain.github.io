@@ -118,7 +118,7 @@ def check(destination):
         "map": (destination / "images/conferences.svg").stat().st_size,
         "site": sum(p.stat().st_size for p in destination.rglob("*") if p.is_file()),
     }
-    for key, limit in {"html": 42000, "css": 8000, "logos": 45000, "fonts": 40000, "map": 90000, "site": 450000}.items():
+    for key, limit in {"html": 42000, "css": 9000, "logos": 45000, "fonts": 40000, "map": 90000, "site": 450000}.items():
         assert sizes[key] <= limit, f"{key} exceeds {limit:,} byte budget: {sizes[key]:,}"
     print(f"Passed: {page.articles} publications, {page.tooltips} tooltips, all links/icons/assets, responsive CSS and resource budgets.")
     print(json.dumps(sizes, indent=2))
